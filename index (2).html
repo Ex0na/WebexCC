@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Webex Contact Center | Chat Demo</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: #f7f8fa;
+      color: #242424;
+    }
+
+    header {
+      height: 64px;
+      background: #ffffff;
+      border-bottom: 1px solid #e5e5e5;
+      display: flex;
+      align-items: center;
+      padding: 0 32px;
+    }
+
+    .brand {
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .brand span {
+      color: #1170cf;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 100px auto;
+      padding: 0 32px;
+    }
+
+    .demo-label {
+      color: #1170cf;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: 38px;
+      font-weight: 600;
+      margin: 0 0 18px;
+    }
+
+    p {
+      max-width: 620px;
+      font-size: 17px;
+      line-height: 1.6;
+      color: #555;
+    }
+
+    .info {
+      margin-top: 32px;
+      padding: 20px 24px;
+      background: #ffffff;
+      border: 1px solid #e5e5e5;
+      border-radius: 8px;
+      max-width: 620px;
+    }
+
+    .info strong {
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    footer {
+      position: fixed;
+      bottom: 24px;
+      left: 32px;
+      font-size: 13px;
+      color: #888;
+    }
+
+    main { margin: 48px auto 80px; }
+    footer { position: static; padding: 0 32px 24px; }
+    .identity-panel { max-width: 760px; }
+    .identity-panel p { font-size: 15px; }
+    h2 { margin-top: 0; font-size: 23px; }
+    h3 { font-size: 17px; }
+    label { display: block; font-weight: 600; margin-bottom: 8px; }
+    select, button { font: inherit; padding: 12px; border-radius: 6px; margin-bottom: 10px; }
+    select { display: block; width: 100%; background: white; border: 1px solid #888; }
+    button { background: #1170cf; color: white; border: 0; cursor: pointer; }
+    button:disabled { background: #536679; cursor: default; }
+    :focus-visible { outline: 3px solid #005cde; outline-offset: 3px; }
+    pre { background: #f0f3f6; padding: 16px; border-radius: 6px;
+          white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; }
+    #identity-status { padding: 12px; border-left: 4px solid #1170cf; background: #edf5ff; }
+    summary { cursor: pointer; }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="brand"><span>Webex</span> Contact Center</div>
+  </header>
+
+  <main>
+    <div class="demo-label">INTERNAL DEMO</div>
+
+    <h1>Digital Chat Showcase</h1>
+
+    <p>
+      This page is used to demonstrate Webex Contact Center digital messaging
+      and customer chat experiences.
+    </p>
+
+    <div class="info">
+      <strong>Try the chat experience</strong>
+      Apply a simulated user below, then start a conversation using the chat button.
+      Messages will be handled through our Webex Contact Center demo environment.
+    </div>
+    <section class="info identity-panel" aria-labelledby="identity-title">
+      <h2 id="identity-title">Simulated login — testing only</h2>
+      <p>No password, real login, or verified identity. All users below are fictional.</p>
+      <label for="test-user">Choose a test user</label>
+      <select id="test-user">
+        <option value="alex">Alex Demo — Example Company A</option>
+        <option value="jamie">Jamie Demo — Example Company A</option>
+        <option value="taylor">Taylor Demo — Example Company B</option>
+      </select>
+      <button id="apply-user" type="button">Apply test user &amp; load chat</button>
+      <p id="identity-status" role="status" aria-live="polite">
+        Choose a user and apply. The widget has not been loaded.
+      </p>
+      <h3>Selected payload preview</h3>
+      <p>This is what this page intends to send, not a receipt from Connect.</p>
+      <pre id="payload-preview"></pre>
+      <p><strong>One identity per page load.</strong>
+        End the chat before changing users. To test another identity cleanly,
+        close all private windows and start a new private browsing session.
+        Reloading this page does not guarantee that the widget's conversation or browser identity is reset.</p>
+      <p>After applying: start a new chat, then inspect Connect's Start-node
+        <code>inappmessaging.message.extras.custom_chat_attr</code>.
+        Compare all four fields below. Agent Desktop identity mapping is not part of this page.</p>
+      <details>
+        <summary>Local diagnostic log (synthetic identity test only)</summary>
+        <pre id="identity-log" aria-label="Identity initialization log"></pre>
+      </details>
+    </section>
+
+  </main>
+
+  <footer>
+    Internal demonstration environment
+  </footer>
+
+ <div id="divicw" data-bind="447C3940-9677-4965-B9E0-603C56336FBA" data-org="" data-guid="7658041e-8999-4443-8694-e797f3fb2cd2"></div><script>
+function startOriginalCiscoWidget() {
+var i={t:function(){try{var e=document.getElementById("divicw"),t=document.createElement("script");t.src="https://chat-widget.prodeu2.ciscoccservice.com/js/imichatinit.js?t="+new Date().toISOString(),e.insertAdjacentElement("afterend",t),t.addEventListener("load",function(){console.log(new Date().toISOString(),"Livechat script loaded successfully!")}),t.addEventListener("error",function(){console.log(new Date().toISOString(),"Error loading Livechat script");i.o(e)})}catch(e){console.error(e)}},o:function(e){e.insertAdjacentHTML("afterend",'<iframe id="tls_al_frm" frameborder="0" style="overflow:hidden;height:208px;width:394px;position:fixed;display:block;right:48px;bottom:12px;z-index:99999;display:none;"></iframe>');var t=document.getElementById("tls_al_frm"),n=t.contentWindow,d=n.document;d.open();d.write("<!doctype html><html><head><meta charset='utf-8'><title>Untitled Document</title><style>body{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;color:#99a0b0;font-size:14px}.popover__content{background-color:#fbfbfe;padding:1.5rem;border-radius:5px;width:300px;box-shadow:0 2px 5px 0 rgba(0,0,0,0.26);position:relative}.popover__message{font-weight:600;color:#56627c;font-size:16px}.pull-left{float:left}.clearfix{clear:both}.hdr-txt{width:218px;margin-top:3px}.para-txt a{text-decoration:none;color:#005cde}.close-btn{position:absolute;right:15px;top:15px}.close-btn a{text-decoration:none;font-weight:400;color:#56627c;font-size:16px}</style></head><body><div class='popover__content'><div class='close-btn'><a href='#' onclick='closeTLSAlert()'>X</a></div><div class='popover__message'><div class='pull-left hdr-txt'>This browser version is not supported on LiveChat.</div></div><div class='clearfix'></div><p class='para-txt'>Please update your browser to the latest version and re-open the website to access the widget.</p></div><script>function closeTLSAlert(){window.parent.postMessage({key:'close_tls_alert',value:'close_tls_alert',action:'close_tls_alert'},'*');}<\/script></body></html>");d.close();t.style.display='block';window.addEventListener('message',function(e){'close_tls_alert'===e.data.action&&i.s()})},s:function(){var e=document.getElementById('tls_al_frm');e&&e.remove()}};i.t();
+}
+</script>
+<script>
+(() => {
+  "use strict";
+
+  const users = {
+    alex: {
+      personId: "DEMO-PERSON-001",
+      customerId: "DEMO-CUSTOMER-A",
+      name: "Alex Demo",
+      email: "alex@example.com"
+    },
+    jamie: {
+      personId: "DEMO-PERSON-002",
+      customerId: "DEMO-CUSTOMER-A",
+      name: "Jamie Demo",
+      email: "jamie@example.com"
+    },
+    taylor: {
+      personId: "DEMO-PERSON-003",
+      customerId: "DEMO-CUSTOMER-B",
+      name: "Taylor Demo",
+      email: "taylor@example.com"
+    }
+  };
+
+  const select = document.getElementById("test-user");
+  const button = document.getElementById("apply-user");
+  const preview = document.getElementById("payload-preview");
+  const status = document.getElementById("identity-status");
+  const logBox = document.getElementById("identity-log");
+  let started = false;
+
+  function log(message) {
+    logBox.textContent += new Date().toISOString() + " " + message + "\n";
+    console.info("[Chat identity] " + message);
+  }
+
+  function showPreview() {
+    preview.textContent = JSON.stringify({
+      custom_chat_fields: users[select.value]
+    }, null, 2);
+  }
+
+  select.addEventListener("change", showPreview);
+  showPreview();
+
+  button.addEventListener("click", () => {
+    if (started) return;
+    const identity = users[select.value];
+    if (!identity) {
+      status.textContent = "Unknown test user. Reload the page.";
+      return;
+    }
+
+    started = true;
+    select.disabled = true;
+    button.disabled = true;
+    button.textContent = "Test identity locked for this page";
+
+    // Frozen snapshot: later UI changes cannot change this initialization payload.
+    const payload = JSON.stringify({ custom_chat_fields: identity });
+    let initCalled = false;
+    let acknowledged = false;
+    const beganAt = Date.now();
+    status.textContent = "Loading chat for " + identity.name + "…";
+    log("Selected " + identity.personId + " / " + identity.customerId);
+
+    // This watchdog also covers a missing ready event or callback.
+    const watchdog = setTimeout(() => {
+      if (acknowledged) return;
+      clearInterval(poll);
+      status.textContent =
+        "Initialization not confirmed after 30 seconds. Do not start a test chat. " +
+        "Inspect the diagnostic log and browser console, then reload to retry.";
+      log("Timed out. Flow data delivery has NOT been verified.");
+    }, 30000);
+
+    // Register the listener before starting Cisco's asynchronous loader.
+    const poll = setInterval(() => {
+      const widget = window.imichatwidget;
+      if (!widget || typeof widget.on !== "function") return;
+      clearInterval(poll);
+      log("Widget API available; waiting for ready event.");
+
+      widget.on("imichat-widget:ready", () => {
+        if (initCalled) {
+          log("Additional ready event ignored; init is called only once.");
+          return;
+        }
+        if (Date.now() - beganAt >= 30000) {
+          log("Late ready event ignored. Reload before testing.");
+          return;
+        }
+        initCalled = true;
+        if (typeof widget.init !== "function") {
+          clearTimeout(watchdog);
+          status.textContent = "Widget init() unavailable. Do not start chat; reload to retry.";
+          log("ERROR: init() unavailable.");
+          return;
+        }
+        log("Ready event received; sending selected synthetic identity.");
+        status.textContent = "Submitting identity for " + identity.name + "…";
+
+        try {
+          widget.init(payload, () => {
+            if (acknowledged) {
+              log("Additional init callback received; no additional init call made.");
+              return;
+            }
+            acknowledged = true;
+            clearTimeout(watchdog);
+            status.textContent =
+              "Widget callback received for " + identity.name +
+              ". Start a fresh chat, then verify the payload in Connect. " +
+              "This callback does not prove delivery or authenticate the user.";
+            log("Init callback received. Confirm all four fields in Connect Start extras.");
+          });
+        } catch (error) {
+          clearTimeout(watchdog);
+          status.textContent = "Identity initialization failed. Do not start chat; inspect console.";
+          log("ERROR: init() threw an exception.");
+          console.error("[Chat identity] Initialization failed", error);
+        }
+      });
+    }, 250);
+
+    log("Starting original Cisco widget loader.");
+    try {
+      startOriginalCiscoWidget();
+    } catch (error) {
+      clearInterval(poll);
+      clearTimeout(watchdog);
+      status.textContent = "Widget loader failed. Inspect console and reload to retry.";
+      log("ERROR: loader threw an exception.");
+      console.error("[Chat identity] Loader failed", error);
+    }
+  });
+})();
+
+</script>
+
+</body>
+</html>
